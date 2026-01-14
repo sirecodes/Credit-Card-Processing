@@ -133,7 +133,3 @@ This project demonstrates:
 ## License
 
 MIT License - See LICENSE file for details
-
-## Acknowledgments
-
-Based on the [Next.js Subscription Payments Starter](https://github.com/vercel/nextjs-subscription-payments) template.
