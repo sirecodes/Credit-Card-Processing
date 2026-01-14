@@ -57,9 +57,10 @@ export default function LogoCloud() {
       <div className="grid grid-cols-1 gap-6 my-12 md:mx-auto md:max-w-5xl sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {[
           { name: 'Aman Shahid', roll: '23-CY-33', leader: true },
+          { name: 'Abdullah Ikhlaq', roll: '23-CY-41', leader: true },
+          { name: 'Abdul Wasay Khan', roll: '23-CY-10', leader: true },
           { name: 'Sabat Bin Jamil', roll: '23-CY-03' },
           { name: 'Ayan Atif', roll: '23-CY-11' },
-          { name: 'Abdullah Ikhlaq', roll: '23-CY-41' },
           { name: 'Ukasha Khalid', roll: '23-CY-39' },
           { name: 'Zain ul Abideen', roll: '23-CY-59' }
         ].map((member) => (
