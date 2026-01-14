@@ -7,7 +7,7 @@ import {
 } from '@/utils/supabase/queries';
 
 export default async function PricingPage() {
-  const supabase = createClient();
+  const supabase = createClient() as any;
   const [user, products, subscription] = await Promise.all([
     getUser(supabase),
     getProducts(supabase),

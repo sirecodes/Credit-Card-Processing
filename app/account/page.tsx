@@ -10,12 +10,14 @@ import {
 } from '@/utils/supabase/queries';
 
 export default async function Account() {
-  const supabase = createClient();
+  const supabase = createClient() as any;
   const [user, userDetails, subscription] = await Promise.all([
     getUser(supabase),
     getUserDetails(supabase),
     getSubscription(supabase)
   ]);
+
+  // const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
     return redirect('/signin');
@@ -35,7 +37,7 @@ export default async function Account() {
       </div>
       <div className="p-4">
         <CustomerPortalForm subscription={subscription} />
-        <NameForm userName={userDetails?.full_name ?? ''} />
+        <NameForm userName={user.user_metadata?.full_name || ''} />
         <EmailForm userEmail={user.email} />
       </div>
     </section>
