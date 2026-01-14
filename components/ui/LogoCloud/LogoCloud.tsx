@@ -54,7 +54,7 @@ export default function LogoCloud() {
       <p className="mt-24 text-xs uppercase text-zinc-400 text-center font-bold tracking-[0.3em]">
         Team Members
       </p>
-      <div className="grid grid-cols-1 gap-6 my-12 md:mx-auto md:max-w-5xl sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="flex flex-wrap justify-center gap-6 my-12 md:mx-auto md:max-w-7xl">
         {[
           { name: 'Aman Shahid', roll: '23-CY-33', leader: true },
           { name: 'Abdullah Ikhlaq', roll: '23-CY-41', leader: true },
@@ -66,7 +66,7 @@ export default function LogoCloud() {
         ].map((member) => (
           <div 
             key={member.roll} 
-            className={`relative flex flex-col items-center p-6 transition-all duration-200 border rounded-lg bg-zinc-900 
+            className={`relative flex flex-col items-center p-6 transition-all duration-200 border rounded-lg bg-zinc-900 w-full sm:w-44 
               ${member.leader 
                 ? 'border-white/50 ring-1 ring-white/10 shadow-[0_0_15px_rgba(255,255,255,0.05)]' 
                 : 'border-zinc-800 hover:border-zinc-700'
@@ -74,20 +74,24 @@ export default function LogoCloud() {
           >
             {/* Leader Badge */}
             {member.leader && (
-              <span className="absolute -top-3 px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase bg-white text-black rounded-full">
+              <span className="absolute -top-3 px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase bg-white text-black rounded-full whitespace-nowrap">
                 Leader
               </span>
             )}
 
-            <div className={`flex items-center justify-center w-12 h-12 mb-4 text-xl font-bold rounded-full 
+            {/* Avatar Circle */}
+            <div className={`flex shrink-0 items-center justify-center w-12 h-12 mb-4 text-xl font-bold rounded-full 
               ${member.leader ? 'bg-white text-black' : 'bg-zinc-800 text-zinc-200'}`}>
               {member.name.charAt(0)}
             </div>
             
-            <h3 className={`text-sm font-medium ${member.leader ? 'text-white' : 'text-zinc-300'}`}>
+            {/* Name: Added text-center to handle multi-line wrap */}
+            <h3 className={`text-sm font-medium text-center leading-tight min-h-[2.5rem] flex items-center
+              ${member.leader ? 'text-white' : 'text-zinc-300'}`}>
               {member.name}
             </h3>
-            <p className="mt-1 text-xs text-zinc-500 font-mono">{member.roll}</p>
+            
+            <p className="mt-2 text-xs text-zinc-500 font-mono">{member.roll}</p>
           </div>
         ))}
       </div>
